@@ -41,12 +41,12 @@ variable "ssh_become" {
 variable "adguardhome_version" {
   type        = string
   nullable    = false
-  default     = "0.107.79"
+  default     = "1.0.3"
   description = "AdGuard Home release to install, without the leading v."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$", var.adguardhome_version))
-    error_message = "adguardhome_version is a release number without the leading v, such as \"0.107.79\"."
+    error_message = "adguardhome_version is a release number without the leading v, such as \"1.0.3\"."
   }
 }
 
@@ -55,8 +55,8 @@ variable "checksums" {
   nullable    = false
   description = "SHA-256 of the release tarball for each architecture, from the release's checksums.txt. Change these with adguardhome_version."
   default = {
-    amd64 = "c48f4a43000665484c5ec28177de11a004759b620dae8f77b2aabefc9ef3687f"
-    arm64 = "3f7893c18e8aaadc456d0452839190561c306ca95175a2254958be80a769c1ae"
+    amd64 = "a0c599480f511178abec1fe1c05a7a7656a9772611618f1968243bd62ccabd2e"
+    arm64 = "87ccc0d235f4d6b1746ca173d4df9e6badda0a03ff91c499c4bf6d2df78cee45"
   }
 
   validation {
